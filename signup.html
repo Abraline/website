@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | Animals Vlogs</title>
+
+    <style>
+      /* Base Page Setup */
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f9;
+      }
+
+      /* Centers the form both vertically and horizontally */
+      .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Form Card Styling */
+      form {
+        background: white;
+        padding: 40px;
+        width: 100%;
+        max-width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      form h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      /* Input Field Styling */
+      form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box; /* Crucial: keeps padding inside the width */
+      }
+
+      /* Visual feedback when clicking into a box */
+      form input:focus {
+        border-color: #28a745;
+        outline: none;
+        box-shadow: 0 0 5px rgba(40, 167, 69, 0.2);
+      }
+
+      /* Submit Button Styling */
+      form button {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745; /* Green */
+        border: none;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s ease;
+      }
+
+      form button:hover {
+        background-color: #218838; /* Darker Green */
+        transform: translateY(-1px);
+      }
+
+      /* Back to Home Link */
+      .back-home {
+        text-align: center;
+        display: block;
+        margin-top: 20px;
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .back-home:hover {
+        text-decoration: underline;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="form-container">
+      <form
+        onsubmit="
+          event.preventDefault();
+          alert('Account Created Successfully!');
+        "
+      >
+        <h2>Join the Pack</h2>
+
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="password" placeholder="Create Password" required />
+
+        <button type="submit">Create Account</button>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+      </form>
+    </section>
+  </body>
+</html>

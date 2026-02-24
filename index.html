@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animals Vlogs | Home</title>
+    <style>
+      /* Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: #f4f6f9;
+        overflow-x: hidden;
+      }
+
+      /* ===== NAVBAR ===== */
+      header {
+        background: #1e1e2f;
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .logo {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ffc107;
+      }
+
+      /* ===== HERO SLIDER ===== */
+      .hero-container {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+      .hero-slide {
+        display: none;
+        height: 100%;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        animation: fade 0.8s ease-in-out;
+      }
+      .active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+      }
+
+      .hero-overlay {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      /* Navigation Buttons */
+      .prev,
+      .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+        transition: 0.6s ease;
+        border-radius: 0 3px 3px 0;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+      }
+      .next {
+        right: 0;
+        border-radius: 3px 0 0 3px;
+      }
+      .prev:hover,
+      .next:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0.4;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ===== SERVICES/CARDS ===== */
+      .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 50px;
+        flex-wrap: wrap;
+      }
+      .card {
+        width: 300px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card-content {
+        padding: 20px;
+        text-align: center;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      footer {
+        background: #1e1e2f;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Animals Vlogs</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#services">Services</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+    </header>
+
+    <div class="hero-container">
+      <div
+        class="hero-slide active"
+        style="background-image: url(images/Dog.jpg)"
+      >
+        <div class="hero-overlay">
+          <h1>Loyal Dogs</h1>
+          <p>Explore the secret life of felines.</p>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url(images/Cat.jpg)">
+        <div class="hero-overlay">
+          <h1>Cunning Cats</h1>
+          <p>Our best friends in every vlog.</p>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url(images/Bird.jpg)">
+        <div class="hero-overlay">
+          <h1>Wild Birds</h1>
+          <p>Taking flight with stunning cinematography.</p>
+        </div>
+      </div>
+
+      <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+      <a class="next" onclick="changeSlide(1)">&#10095;</a>
+    </div>
+
+    <section id="services" class="cards">
+      <div class="card">
+        <img src="images/Ribbe.jpg" alt="Ribbe" />
+        <div class="card-content">
+          <h3>Design</h3>
+          <p>
+            We create modern and user-friendly digital designs for businesses.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/Dog.jpg" alt="Dog" />
+        <div class="card-content">
+          <h3>Develop</h3>
+          <p>We build powerful and scalable web and mobile applications.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/Bird.jpg" alt="Bird" />
+        <div class="card-content">
+          <h3>Develop</h3>
+          <p>We build powerful and scalable web and mobile applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Animals Vlogs. All rights reserved.</p>
+    </footer>
+
+    <script>
+      let slideIndex = 0;
+      const slides = document.getElementsByClassName("hero-slide");
+
+      function changeSlide(n) {
+        slides[slideIndex].classList.remove("active");
+        slideIndex += n;
+
+        if (slideIndex >= slides.length) {
+          slideIndex = 0;
+        }
+        if (slideIndex < 0) {
+          slideIndex = slides.length - 1;
+        }
+
+        slides[slideIndex].classList.add("active");
+      }
+
+      // Optional: Auto-swipe every 5 seconds
+      setInterval(() => changeSlide(1), 5000);
+    </script>
+  </body>
+</html>
